@@ -61,6 +61,9 @@
 
         <!-- Dependency versions -->
         <version.assertj>3.27.7</version.assertj>
+        <!-- Fabric8 8 removed crd-generator-apt, which used to bring Sundr transitively.
+             The @Buildable annotation processor is still required to generate the API model builders. -->
+        <version.sundr>0.230.2</version.sundr>
 
         <!-- OLM configuration -->
         <olm.bundle.name>debezium-operator.v${olm.bundle.version}</olm.bundle.name>
@@ -79,9 +82,8 @@
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
         <quarkus.platform.version>4.0.1</quarkus.platform.version>
-        <quarkus.operator.sdk.version>7.8.0</quarkus.operator.sdk.version>
+        <quarkus.operator.sdk.version>8.0.0</quarkus.operator.sdk.version>
         <quarkus.application.version>${version.debezium.parsed}</quarkus.application.version>
-        <version.io.quarkiverse.helm>1.5.0</version.io.quarkiverse.helm>
 
         <!-- Operator and Image configuration -->
         <quarkus.operator-sdk.crd.validate>false</quarkus.operator-sdk.crd.validate>
@@ -147,11 +149,6 @@
                 <artifactId>assertj-core</artifactId>
                 <version>${version.assertj}</version>
                 <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>io.quarkiverse.helm</groupId>
-                <artifactId>quarkus-helm</artifactId>
-                <version>${version.io.quarkiverse.helm}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
