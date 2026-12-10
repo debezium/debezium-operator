@@ -15,14 +15,16 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import io.debezium.operator.api.config.ConfigMappable;
 import io.debezium.operator.api.config.ConfigMapping;
+import io.debezium.operator.api.model.notifications.Notifications;
 import io.debezium.operator.api.model.runtime.Runtime;
 import io.debezium.operator.api.model.source.Source;
+import io.debezium.operator.api.model.vault.Vault;
 import io.debezium.operator.docs.annotations.Documented;
 
 @JsonInclude(JsonInclude.Include.NON_DEFAULT)
 @Documented
 @JsonPropertyOrder({
-        "image", "version", "image", "quarkus", "runtime", "format", "transforms", "predicates", "source", "sink"
+        "image", "version", "image", "quarkus", "runtime", "vault", "notifications", "format", "transforms", "predicates", "source", "sink"
 })
 public class DebeziumServerSpec implements ConfigMappable<DebeziumServer> {
 
@@ -48,6 +50,12 @@ public class DebeziumServerSpec implements ConfigMappable<DebeziumServer> {
     @JsonPropertyDescription("Configuration allowing the modification of various aspects of Debezium Server runtime.")
     private Runtime runtime;
 
+    @JsonPropertyDescription("Credentials resolved from an external secret store when Debezium Server starts.")
+    private Vault vault;
+
+    @JsonPropertyDescription("Credentials of the notification channels.")
+    private Notifications notifications;
+
     @JsonPropertyDescription("Single Message Transformations employed by this instance of Debezium Server.")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private List<Transformation> transforms;
@@ -62,6 +70,8 @@ public class DebeziumServerSpec implements ConfigMappable<DebeziumServer> {
         this.format = new Format();
         this.quarkus = new Quarkus();
         this.runtime = new Runtime();
+        this.vault = new Vault();
+        this.notifications = new Notifications();
         this.transforms = List.of();
         this.predicates = new TreeMap<>();
     }
@@ -114,6 +124,22 @@ public class DebeziumServerSpec implements ConfigMappable<DebeziumServer> {
         this.runtime = runtime;
     }
 
+    public Vault getVault() {
+        return vault;
+    }
+
+    public void setVault(Vault vault) {
+        this.vault = vault;
+    }
+
+    public Notifications getNotifications() {
+        return notifications;
+    }
+
+    public void setNotifications(Notifications notifications) {
+        this.notifications = notifications;
+    }
+
     public Format getFormat() {
         return format;
     }
@@ -138,6 +164,11 @@ public class DebeziumServerSpec implements ConfigMappable<DebeziumServer> {
         this.predicates = predicates;
     }
 
+    /**
+     * {@code vault} and {@code notifications} are deliberately absent here: what they describe
+     * reaches the container as environment variables and volumes, never through the generated
+     * configuration file.
+     */
     @Override
     public ConfigMapping<DebeziumServer> asConfiguration(DebeziumServer primary) {
         var dbzConfig = ConfigMapping.prefixed(primary, "debezium")

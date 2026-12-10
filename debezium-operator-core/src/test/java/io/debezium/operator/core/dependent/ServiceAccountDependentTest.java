@@ -59,4 +59,20 @@ public class ServiceAccountDependentTest {
         assertThat(serviceAccount.getMetadata().getName()).isEqualTo(MANAGED_SA_NAME);
         assertThat(serviceAccount.getMetadata().getNamespace()).isEqualTo(NAMESPACE);
     }
+
+    @Test
+    void shouldLeaveTokenAutomountAloneWithoutVault() {
+        ServiceAccount serviceAccount = new ServiceAccountDependent().desired(debeziumServer, context);
+
+        assertThat(serviceAccount.getAutomountServiceAccountToken()).isNull();
+    }
+
+    @Test
+    void shouldSwitchTokenAutomountOffWithVault() {
+        debeziumServer.getSpec().getVault().setEnabled(true);
+
+        ServiceAccount serviceAccount = new ServiceAccountDependent().desired(debeziumServer, context);
+
+        assertThat(serviceAccount.getAutomountServiceAccountToken()).isFalse();
+    }
 }
