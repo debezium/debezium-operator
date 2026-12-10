@@ -271,8 +271,17 @@ public abstract class AbstractDocsProcessor extends AbstractProcessor {
     }
 
     protected String typeName(TypeMirror type) {
-        var fullName = type.toString();
-        return simpleName(fullName);
+        // The text of a type includes its type annotations (a constraint such as @Min or
+        // @Pattern, for example), so the name is taken from the type itself where it has one
+        var types = processingEnv.getTypeUtils();
+        if (type.getKind().isPrimitive()) {
+            return types.getPrimitiveType(type.getKind()).toString();
+        }
+        var element = types.asElement(type);
+        if (element != null) {
+            return name(element);
+        }
+        return simpleName(type.toString());
     }
 
     protected String genericTypeName(DeclaredType type) {
