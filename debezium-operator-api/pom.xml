@@ -44,8 +44,13 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <groupId>io.sundr</groupId>
+            <artifactId>builder-annotations</artifactId>
+            <version>${version.sundr}</version>
+        </dependency>
+        <dependency>
             <groupId>io.fabric8</groupId>
-            <artifactId>crd-generator-apt</artifactId>
+            <artifactId>generator-annotations</artifactId>
         </dependency>
     </dependencies>
 
