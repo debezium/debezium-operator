@@ -27,12 +27,19 @@ public class ServiceAccountDependent
     protected ServiceAccount desired(DebeziumServer primary, Context<DebeziumServer> context) {
         var saName = managedServiceAccountNameFor(primary);
 
-        return new ServiceAccountBuilder()
+        var serviceAccount = new ServiceAccountBuilder()
                 .withMetadata(new ObjectMetaBuilder()
                         .withName(saName)
                         .withNamespace(primary.getMetadata().getNamespace())
-                        .build())
-                .build();
+                        .build());
+
+        // With vault integration the pod proves who it is with a token made for the secret store.
+        // The default token, which is valid against the Kubernetes API, is then not mounted.
+        if (VaultSupport.isEnabled(primary)) {
+            serviceAccount.withAutomountServiceAccountToken(false);
+        }
+
+        return serviceAccount.build();
     }
 
     private static String managedServiceAccountNameFor(DebeziumServer primary) {
