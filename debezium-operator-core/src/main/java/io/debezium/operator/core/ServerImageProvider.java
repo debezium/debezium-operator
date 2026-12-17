@@ -64,12 +64,15 @@ public class ServerImageProvider {
         if (isNightly()) {
             return DEFAULT_SERVER_TAG_NIGHTLY;
         }
+        // Pre-release images are also tagged with the lower case version (e.g. 3.8.0-cr1),
+        // final releases are tagged only as X.Y.Z.Final and X.Y.Z
         var sep = applicationVersion.lastIndexOf("-");
-        var version = applicationVersion.substring(0, sep);
         var classifier = applicationVersion.substring(sep + 1);
-        var finalClassifier = classifier.substring(0, 1).toUpperCase() + classifier.substring(1);
+        if (classifier.equalsIgnoreCase("final")) {
+            return applicationVersion.substring(0, sep) + ".Final";
+        }
 
-        return version + "." + finalClassifier;
+        return applicationVersion;
     }
 
     private boolean isNightly() {

@@ -11,6 +11,8 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import io.debezium.operator.api.model.DebeziumServer;
 
@@ -42,6 +44,19 @@ public class ServerImageProviderTest {
     @Test
     void shouldReturnTagFromApplicationVersion() {
         assertThat(serverImageProvider.getImageTag(debeziumServer)).isEqualTo("2.5.0.Final");
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "3.8.0-alpha1, 3.8.0-alpha1",
+            "3.8.0-beta1, 3.8.0-beta1",
+            "3.8.0-cr1, 3.8.0-cr1",
+            "3.8.0-final, 3.8.0.Final"
+    })
+    void shouldReturnTagForReleaseQualifier(String applicationVersion, String expectedTag) {
+        serverImageProvider.applicationVersion = applicationVersion;
+
+        assertThat(serverImageProvider.getImageTag(debeziumServer)).isEqualTo(expectedTag);
     }
 
     @Test
