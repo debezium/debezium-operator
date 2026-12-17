@@ -99,6 +99,7 @@ spec:
                         default: 8080
                         description: "Port number used by the k8s service exposing\
                           \ the API"
+                        format: "int32"
                         type: "integer"
                     type: "object"
                   environment:
@@ -172,6 +173,7 @@ spec:
                       port:
                         default: 1099
                         description: "JMX port."
+                        format: "int32"
                         type: "integer"
                     type: "object"
                   metrics:
@@ -206,9 +208,11 @@ spec:
                                 type: "string"
                               jmxIntervalMs:
                                 description: "JMX metrics scrape interval in milliseconds"
+                                format: "int32"
                                 type: "integer"
                               metricExportIntervalMs:
                                 description: "Metrics export interval in milliseconds"
+                                format: "int32"
                                 type: "integer"
                             type: "object"
                           enabled:
@@ -248,6 +252,7 @@ spec:
                                 fsType:
                                   type: "string"
                                 partition:
+                                  format: "int32"
                                   type: "integer"
                                 readOnly:
                                   type: "boolean"
@@ -315,6 +320,10 @@ spec:
                             configMap:
                               properties:
                                 defaultMode:
+                                  format: "int32"
+                                  type: "integer"
+                                defaultUser:
+                                  format: "int64"
                                   type: "integer"
                                 items:
                                   items:
@@ -322,9 +331,13 @@ spec:
                                       key:
                                         type: "string"
                                       mode:
+                                        format: "int32"
                                         type: "integer"
                                       path:
                                         type: "string"
+                                      user:
+                                        format: "int64"
+                                        type: "integer"
                                     type: "object"
                                   type: "array"
                                 name:
@@ -353,6 +366,10 @@ spec:
                             downwardAPI:
                               properties:
                                 defaultMode:
+                                  format: "int32"
+                                  type: "integer"
+                                defaultUser:
+                                  format: "int64"
                                   type: "integer"
                                 items:
                                   items:
@@ -365,6 +382,7 @@ spec:
                                             type: "string"
                                         type: "object"
                                       mode:
+                                        format: "int32"
                                         type: "integer"
                                       path:
                                         type: "string"
@@ -380,6 +398,9 @@ spec:
                                           resource:
                                             type: "string"
                                         type: "object"
+                                      user:
+                                        format: "int64"
+                                        type: "integer"
                                     type: "object"
                                   type: "array"
                               type: "object"
@@ -387,6 +408,9 @@ spec:
                               properties:
                                 medium:
                                   type: "string"
+                                mode:
+                                  format: "int32"
+                                  type: "integer"
                                 sizeLimit:
                                   anyOf:
                                   - type: "integer"
@@ -406,6 +430,7 @@ spec:
                                         creationTimestamp:
                                           type: "string"
                                         deletionGracePeriodSeconds:
+                                          format: "int64"
                                           type: "integer"
                                         deletionTimestamp:
                                           type: "string"
@@ -416,6 +441,7 @@ spec:
                                         generateName:
                                           type: "string"
                                         generation:
+                                          format: "int64"
                                           type: "integer"
                                         labels:
                                           additionalProperties:
@@ -547,6 +573,7 @@ spec:
                                 fsType:
                                   type: "string"
                                 lun:
+                                  format: "int32"
                                   type: "integer"
                                 readOnly:
                                   type: "boolean"
@@ -589,6 +616,7 @@ spec:
                                 fsType:
                                   type: "string"
                                 partition:
+                                  format: "int32"
                                   type: "integer"
                                 pdName:
                                   type: "string"
@@ -642,6 +670,7 @@ spec:
                                 iscsiInterface:
                                   type: "string"
                                 lun:
+                                  format: "int32"
                                   type: "integer"
                                 portals:
                                   items:
@@ -694,6 +723,10 @@ spec:
                             projected:
                               properties:
                                 defaultMode:
+                                  format: "int32"
+                                  type: "integer"
+                                defaultUser:
+                                  format: "int64"
                                   type: "integer"
                                 sources:
                                   items:
@@ -728,6 +761,9 @@ spec:
                                             type: "string"
                                           signerName:
                                             type: "string"
+                                          user:
+                                            format: "int64"
+                                            type: "integer"
                                         type: "object"
                                       configMap:
                                         properties:
@@ -737,9 +773,13 @@ spec:
                                                 key:
                                                   type: "string"
                                                 mode:
+                                                  format: "int32"
                                                   type: "integer"
                                                 path:
                                                   type: "string"
+                                                user:
+                                                  format: "int64"
+                                                  type: "integer"
                                               type: "object"
                                             type: "array"
                                           name:
@@ -760,6 +800,7 @@ spec:
                                                       type: "string"
                                                   type: "object"
                                                 mode:
+                                                  format: "int32"
                                                   type: "integer"
                                                 path:
                                                   type: "string"
@@ -775,6 +816,9 @@ spec:
                                                     resource:
                                                       type: "string"
                                                   type: "object"
+                                                user:
+                                                  format: "int64"
+                                                  type: "integer"
                                               type: "object"
                                             type: "array"
                                         type: "object"
@@ -789,9 +833,13 @@ spec:
                                           keyType:
                                             type: "string"
                                           maxExpirationSeconds:
+                                            format: "int32"
                                             type: "integer"
                                           signerName:
                                             type: "string"
+                                          user:
+                                            format: "int64"
+                                            type: "integer"
                                           userAnnotations:
                                             additionalProperties:
                                               type: "string"
@@ -805,9 +853,13 @@ spec:
                                                 key:
                                                   type: "string"
                                                 mode:
+                                                  format: "int32"
                                                   type: "integer"
                                                 path:
                                                   type: "string"
+                                                user:
+                                                  format: "int64"
+                                                  type: "integer"
                                               type: "object"
                                             type: "array"
                                           name:
@@ -820,9 +872,13 @@ spec:
                                           audience:
                                             type: "string"
                                           expirationSeconds:
+                                            format: "int64"
                                             type: "integer"
                                           path:
                                             type: "string"
+                                          user:
+                                            format: "int64"
+                                            type: "integer"
                                         type: "object"
                                     type: "object"
                                   type: "array"
@@ -895,6 +951,10 @@ spec:
                             secret:
                               properties:
                                 defaultMode:
+                                  format: "int32"
+                                  type: "integer"
+                                defaultUser:
+                                  format: "int64"
                                   type: "integer"
                                 items:
                                   items:
@@ -902,9 +962,13 @@ spec:
                                       key:
                                         type: "string"
                                       mode:
+                                        format: "int32"
                                         type: "integer"
                                       path:
                                         type: "string"
+                                      user:
+                                        format: "int64"
+                                        type: "integer"
                                     type: "object"
                                   type: "array"
                                 optional:
@@ -966,21 +1030,25 @@ spec:
                                     default: 3
                                     description: "Number of failures in a row before\
                                       \ the overall check has failed."
+                                    format: "int32"
                                     type: "integer"
                                   initialDelaySeconds:
                                     default: 5
                                     description: "Number of seconds after the container\
                                       \ has started before probes are initiated."
+                                    format: "int32"
                                     type: "integer"
                                   periodSeconds:
                                     default: 10
                                     description: "How often (in seconds) to perform\
                                       \ the probe."
+                                    format: "int32"
                                     type: "integer"
                                   timeoutSeconds:
                                     default: 10
                                     description: "Number of seconds after which the\
                                       \ probe times out."
+                                    format: "int32"
                                     type: "integer"
                                 type: "object"
                               readiness:
@@ -991,21 +1059,25 @@ spec:
                                     default: 3
                                     description: "Number of failures in a row before\
                                       \ the overall check has failed."
+                                    format: "int32"
                                     type: "integer"
                                   initialDelaySeconds:
                                     default: 5
                                     description: "Number of seconds after the container\
                                       \ has started before probes are initiated."
+                                    format: "int32"
                                     type: "integer"
                                   periodSeconds:
                                     default: 10
                                     description: "How often (in seconds) to perform\
                                       \ the probe."
+                                    format: "int32"
                                     type: "integer"
                                   timeoutSeconds:
                                     default: 10
                                     description: "Number of seconds after which the\
                                       \ probe times out."
+                                    format: "int32"
                                     type: "integer"
                                 type: "object"
                             type: "object"
@@ -1066,10 +1138,12 @@ spec:
                               readOnlyRootFilesystem:
                                 type: "boolean"
                               runAsGroup:
+                                format: "int64"
                                 type: "integer"
                               runAsNonRoot:
                                 type: "boolean"
                               runAsUser:
+                                format: "int64"
                                 type: "integer"
                               seLinuxOptions:
                                 properties:
@@ -1143,6 +1217,7 @@ spec:
                                               type: "array"
                                           type: "object"
                                         weight:
+                                          format: "int32"
                                           type: "integer"
                                       type: "object"
                                     type: "array"
@@ -1244,6 +1319,7 @@ spec:
                                               type: "string"
                                           type: "object"
                                         weight:
+                                          format: "int32"
                                           type: "integer"
                                       type: "object"
                                     type: "array"
@@ -1370,6 +1446,7 @@ spec:
                                               type: "string"
                                           type: "object"
                                         weight:
+                                          format: "int32"
                                           type: "integer"
                                       type: "object"
                                     type: "array"
@@ -1480,14 +1557,17 @@ spec:
                                     type: "string"
                                 type: "object"
                               fsGroup:
+                                format: "int64"
                                 type: "integer"
                               fsGroupChangePolicy:
                                 type: "string"
                               runAsGroup:
+                                format: "int64"
                                 type: "integer"
                               runAsNonRoot:
                                 type: "boolean"
                               runAsUser:
+                                format: "int64"
                                 type: "integer"
                               seLinuxChangePolicy:
                                 type: "string"
@@ -1511,6 +1591,7 @@ spec:
                                 type: "object"
                               supplementalGroups:
                                 items:
+                                  format: "int64"
                                   type: "integer"
                                 type: "array"
                               supplementalGroupsPolicy:
@@ -1548,6 +1629,7 @@ spec:
                                 operator:
                                   type: "string"
                                 tolerationSeconds:
+                                  format: "int64"
                                   type: "integer"
                                 value:
                                   type: "string"
@@ -1680,6 +1762,7 @@ spec:
                       flushMs:
                         default: 60000
                         description: "Interval at which to try commiting offsets"
+                        format: "int64"
                         type: "integer"
                       jdbc:
                         description: "JDBC backing store configuration"
@@ -1691,6 +1774,7 @@ spec:
                           maxRetries:
                             description: "Maximum number of retries on connection\
                               \ failure"
+                            format: "int32"
                             type: "integer"
                           password:
                             description: "Password used to connect to the storage\
@@ -1698,6 +1782,7 @@ spec:
                             type: "string"
                           retryDelay:
                             description: "Retry delay on connection failure (in milliseconds)"
+                            format: "int64"
                             type: "integer"
                           table:
                             description: "The configuration of the offset table"
@@ -1744,6 +1829,7 @@ spec:
                           partitions:
                             description: "The number of partitions used when creating\
                               \ the offset storage topic"
+                            format: "int32"
                             type: "integer"
                           props:
                             description: "Additional Kafka client properties."
@@ -1752,6 +1838,7 @@ spec:
                           replicationFactor:
                             description: "Replication factor used when creating the\
                               \ offset storage topic"
+                            format: "int32"
                             type: "integer"
                           topic:
                             description: "The name of the Kafka topic where offsets\
@@ -1805,10 +1892,12 @@ spec:
                               retryDelayMs:
                                 default: 1000
                                 description: "Delay of retry on wait"
+                                format: "int64"
                                 type: "integer"
                               timeoutMs:
                                 default: 1000
                                 description: "Timeout in ms when waiting for replica"
+                                format: "int64"
                                 type: "integer"
                             type: "object"
                         type: "object"
@@ -1855,6 +1944,7 @@ spec:
                           maxRetries:
                             description: "Maximum number of retries on connection\
                               \ failure"
+                            format: "int32"
                             type: "integer"
                           password:
                             description: "Password used to connect to the storage\
@@ -1862,6 +1952,7 @@ spec:
                             type: "string"
                           retryDelay:
                             description: "Retry delay on connection failure (in milliseconds)"
+                            format: "int64"
                             type: "integer"
                           table:
                             description: "The configuration of the offset table"
@@ -1909,10 +2000,12 @@ spec:
                           partitions:
                             description: "The number of partitions used when creating\
                               \ the offset storage topic"
+                            format: "int32"
                             type: "integer"
                           replicationFactor:
                             description: "Replication factor used when creating the\
                               \ offset storage topic"
+                            format: "int32"
                             type: "integer"
                           topic:
                             description: "The name of the Kafka topic where offsets\
@@ -1966,10 +2059,12 @@ spec:
                               retryDelayMs:
                                 default: 1000
                                 description: "Delay of retry on wait"
+                                format: "int64"
                                 type: "integer"
                               timeoutMs:
                                 default: 1000
                                 description: "Timeout in ms when waiting for replica"
+                                format: "int64"
                                 type: "integer"
                             type: "object"
                         type: "object"
@@ -2035,6 +2130,7 @@ spec:
                 type: "array"
               observedGeneration:
                 description: "Latest observed generation"
+                format: "int64"
                 type: "integer"
             type: "object"
         type: "object"

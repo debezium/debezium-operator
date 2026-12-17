@@ -24,9 +24,6 @@ import org.json.simple.parser.ParseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import io.skodjob.dmt.schema.DatabaseColumnEntry;
 import io.skodjob.dmt.schema.DatabaseEntry;
 
@@ -37,6 +34,8 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 public class DmtClient {
     private static final MediaType MEDIATYPE_JSON = MediaType.parse("application/json; charset=utf-8");
@@ -182,7 +181,7 @@ public class DmtClient {
             String body = objectMapper.writeValueAsString(databaseEntry);
             return sendPostRequest(host, port, "/Main/CreateTableAndUpsert", body);
         }
-        catch (JsonProcessingException e) {
+        catch (JacksonException e) {
             throw new RuntimeException(e);
         }
     }
@@ -193,7 +192,7 @@ public class DmtClient {
             String body = objectMapper.writeValueAsString(databaseEntry);
             return sendPostRequest(host, port, "/Main/Insert", body);
         }
-        catch (JsonProcessingException e) {
+        catch (JacksonException e) {
             throw new RuntimeException(e);
         }
     }
