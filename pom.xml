@@ -79,7 +79,7 @@
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
         <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
-        <quarkus.operator.sdk.version>7.8.0</quarkus.operator.sdk.version>
+        <quarkus.operator.sdk.version>8.0.0</quarkus.operator.sdk.version>
         <quarkus.application.version>${version.debezium.parsed}</quarkus.application.version>
         <version.io.quarkiverse.helm>1.5.0</version.io.quarkiverse.helm>
 
