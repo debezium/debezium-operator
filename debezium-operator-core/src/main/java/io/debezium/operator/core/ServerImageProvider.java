@@ -67,9 +67,18 @@ public class ServerImageProvider {
         var sep = applicationVersion.lastIndexOf("-");
         var version = applicationVersion.substring(0, sep);
         var classifier = applicationVersion.substring(sep + 1);
-        var finalClassifier = classifier.substring(0, 1).toUpperCase() + classifier.substring(1);
 
-        return version + "." + finalClassifier;
+        return version + "." + toImageClassifier(classifier);
+    }
+
+    /**
+     * Release candidates use a fully capitalized qualifier (CR1), other releases only capitalize the first letter (Alpha1, Beta1, Final)
+     */
+    private String toImageClassifier(String classifier) {
+        if (classifier.startsWith("cr")) {
+            return classifier.toUpperCase();
+        }
+        return classifier.substring(0, 1).toUpperCase() + classifier.substring(1);
     }
 
     private boolean isNightly() {
