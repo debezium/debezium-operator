@@ -5,6 +5,7 @@
  */
 package io.debezium.operator.core.dependent;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -135,6 +136,7 @@ public class DeploymentDependent extends CRUDKubernetesDependentResource<Deploym
 
         addTemplateConfigurationToPod(templates.getPod(), pod);
         addStorageVolumesToPod(primary, storage, pod);
+        addVaultConfigurationToPod(primary, pod);
         addJmxConfigurationToPod(primary, pod);
         addMetricConfigurationToPod(primary, pod);
 
@@ -361,7 +363,37 @@ public class DeploymentDependent extends CRUDKubernetesDependentResource<Deploym
         addJmxConfigurationToContainer(jmx, container);
         addMetricConfigurationToContainer(metrics, container);
         addOpenTelemetryConfigurationToContainer(primary, container);
+        addVaultConfigurationToContainer(primary, container);
         return container;
+    }
+
+    /**
+     * Adds the token for the secret store to the pod when vault integration is enabled and keeps
+     * the default Kubernetes API token out of the pod. An external volume of the same name is
+     * refused by {@link VaultSupport#tokenVolume}.
+     */
+    private void addVaultConfigurationToPod(DebeziumServer primary, PodTemplateSpec pod) {
+        if (VaultSupport.isEnabled(primary)) {
+            pod.getSpec().setAutomountServiceAccountToken(false);
+        }
+        VaultSupport.tokenVolume(primary).ifPresent(volume -> pod.getSpec().getVolumes().add(volume));
+    }
+
+    /**
+     * Mounts the token for the secret store and sets the variables Debezium Server reads its
+     * vaults from, and the notification credential from its Secret. These variables are the
+     * operator's: a variable of the same name given in the runtime environment is replaced.
+     */
+    private void addVaultConfigurationToContainer(DebeziumServer primary, Container container) {
+        VaultSupport.tokenVolumeMount(primary).ifPresent(mount -> container.getVolumeMounts().add(mount));
+
+        var variables = new ArrayList<>(VaultSupport.variables(primary));
+        VaultSupport.notificationVariable(primary).ifPresent(variables::add);
+
+        for (EnvVar variable : variables) {
+            container.getEnv().removeIf(existing -> variable.getName().equals(existing.getName()));
+            container.getEnv().add(variable);
+        }
     }
 
     private void addMetricConfigurationToContainer(Metrics metrics, Container container) {

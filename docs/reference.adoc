@@ -110,6 +110,8 @@ Used in: <<debezium-operator-schema-reference-debeziumserver, `+DebeziumServer+`
 | [[debezium-operator-schema-reference-debeziumserverspec-format]]<<debezium-operator-schema-reference-debeziumserverspec-format, `+format+`>> | <<debezium-operator-schema-reference-format, `+Format+`>> |  | Message output format configuration.
 | [[debezium-operator-schema-reference-debeziumserverspec-quarkus]]<<debezium-operator-schema-reference-debeziumserverspec-quarkus, `+quarkus+`>> | <<debezium-operator-schema-reference-quarkus, `+Quarkus+`>> |  | Quarkus configuration passed down to Debezium Server process.
 | [[debezium-operator-schema-reference-debeziumserverspec-runtime]]<<debezium-operator-schema-reference-debeziumserverspec-runtime, `+runtime+`>> | <<debezium-operator-schema-reference-runtime, `+Runtime+`>> |  | Configuration allowing the modification of various aspects of Debezium Server runtime.
+| [[debezium-operator-schema-reference-debeziumserverspec-vault]]<<debezium-operator-schema-reference-debeziumserverspec-vault, `+vault+`>> | <<debezium-operator-schema-reference-vault, `+Vault+`>> |  | Credentials resolved from an external secret store when Debezium Server starts.
+| [[debezium-operator-schema-reference-debeziumserverspec-notifications]]<<debezium-operator-schema-reference-debeziumserverspec-notifications, `+notifications+`>> | <<debezium-operator-schema-reference-notifications, `+Notifications+`>> |  | Credentials of the notification channels.
 | [[debezium-operator-schema-reference-debeziumserverspec-transforms]]<<debezium-operator-schema-reference-debeziumserverspec-transforms, `+transforms+`>> | <<debezium-operator-schema-reference-transformation, `+List<Transformation>+`>> |  | Single Message Transformations employed by this instance of Debezium Server.
 | [[debezium-operator-schema-reference-debeziumserverspec-predicates]]<<debezium-operator-schema-reference-debeziumserverspec-predicates, `+predicates+`>> | <<debezium-operator-schema-reference-predicate, `+Map<String, Predicate>+`>> |  | Predicates employed by this instance of Debezium Server.
 |===
@@ -371,6 +373,18 @@ Used in: <<debezium-operator-schema-reference-runtime, `+Runtime+`>>
 | Property | Type | Default | Description
 | [[debezium-operator-schema-reference-metrics-jmxexporter]]<<debezium-operator-schema-reference-metrics-jmxexporter, `+jmxExporter+`>> | <<debezium-operator-schema-reference-jmxexporter, `+JmxExporter+`>> |  | Prometheus JMX exporter configuration
 | [[debezium-operator-schema-reference-metrics-opentelemetry]]<<debezium-operator-schema-reference-metrics-opentelemetry, `+openTelemetry+`>> | <<debezium-operator-schema-reference-opentelemetry, `+OpenTelemetry+`>> |  | OpenTelemetry configuration
+|===
+
+[#debezium-operator-schema-reference-notifications]
+==== Notifications Schema Reference
+Used in: <<debezium-operator-schema-reference-debeziumserverspec, `+DebeziumServerSpec+`>>
+
+
+.Notifications properties
+[cols="20%a,25%s,15%a,40%a",options="header"]
+|===
+| Property | Type | Default | Description
+| [[debezium-operator-schema-reference-notifications-authorizationsecretkeyref]]<<debezium-operator-schema-reference-notifications-authorizationsecretkeyref, `+authorizationSecretKeyRef+`>> | https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.28/#secretkeyselector-v1-core[`+SecretKeySelector+`] |  | Key of a Secret holding the value of the Authorization header that the HTTP notification channel sends. The value reaches the container as an environment variable and is never written to the configuration ConfigMap.
 |===
 
 [#debezium-operator-schema-reference-offset]
@@ -670,6 +684,49 @@ Used in: <<debezium-operator-schema-reference-debeziumserverspec, `+DebeziumServ
 | [[debezium-operator-schema-reference-transformation-type]]<<debezium-operator-schema-reference-transformation-type, `+type+`>> | String |  | Fully qualified name of Java class implementing the transformation.
 | [[debezium-operator-schema-reference-transformation-predicate]]<<debezium-operator-schema-reference-transformation-predicate, `+predicate+`>> | String |  | The name of the predicate to be applied to this transformation.
 | [[debezium-operator-schema-reference-transformation-negate]]<<debezium-operator-schema-reference-transformation-negate, `+negate+`>> | boolean | false | Determines if the result of the applied predicate will be negated.
+|===
+
+[#debezium-operator-schema-reference-vault]
+==== Vault Schema Reference
+Used in: <<debezium-operator-schema-reference-debeziumserverspec, `+DebeziumServerSpec+`>>
+
+
+.Vault properties
+[cols="20%a,25%s,15%a,40%a",options="header"]
+|===
+| Property | Type | Default | Description
+| [[debezium-operator-schema-reference-vault-enabled]]<<debezium-operator-schema-reference-vault-enabled, `+enabled+`>> | boolean |  | Whether Debezium Server resolves ${vault::<store>/<key>} references in its configuration from an external secret store. When enabled, the pod gets a service account token made for the secret store only, and the service account's default Kubernetes API token is not mounted.
+| [[debezium-operator-schema-reference-vault-projectedtoken]]<<debezium-operator-schema-reference-vault-projectedtoken, `+projectedToken+`>> | <<debezium-operator-schema-reference-vaultprojectedtoken, `+VaultProjectedToken+`>> |  | The service account token the pod presents to the secret store.
+| [[debezium-operator-schema-reference-vault-stores]]<<debezium-operator-schema-reference-vault-stores, `+stores+`>> | <<debezium-operator-schema-reference-vaultstore, `+List<VaultStore>+`>> |  | The secret stores (vaults) this instance of Debezium Server reads its credentials from.
+|===
+
+[#debezium-operator-schema-reference-vaultprojectedtoken]
+==== VaultProjectedToken Schema Reference
+Used in: <<debezium-operator-schema-reference-vault, `+Vault+`>>
+
+
+.VaultProjectedToken properties
+[cols="20%a,25%s,15%a,40%a",options="header"]
+|===
+| Property | Type | Default | Description
+| [[debezium-operator-schema-reference-vaultprojectedtoken-audience]]<<debezium-operator-schema-reference-vaultprojectedtoken-audience, `+audience+`>> | String | openbao | Audience of the token. The secret store's Kubernetes authentication role must be bound to the same audience.
+| [[debezium-operator-schema-reference-vaultprojectedtoken-expirationseconds]]<<debezium-operator-schema-reference-vaultprojectedtoken-expirationseconds, `+expirationSeconds+`>> | long | 600 | Lifetime of the token in seconds. Kubernetes replaces the token before it expires and accepts no less than 600.
+|===
+
+[#debezium-operator-schema-reference-vaultstore]
+==== VaultStore Schema Reference
+Used in: <<debezium-operator-schema-reference-vault, `+Vault+`>>
+
+
+.VaultStore properties
+[cols="20%a,25%s,15%a,40%a",options="header"]
+|===
+| Property | Type | Default | Description
+| [[debezium-operator-schema-reference-vaultstore-name]]<<debezium-operator-schema-reference-vaultstore-name, `+name+`>> | String |  | Name of the vault, as used in ${vault::<name>/<key>} references: lower-case letters, digits and dashes, starting and ending with a letter or a digit.
+| [[debezium-operator-schema-reference-vaultstore-address]]<<debezium-operator-schema-reference-vaultstore-address, `+address+`>> | String |  | Address of the secret store, for example http://openbao.openbao.svc.cluster.local:8200.
+| [[debezium-operator-schema-reference-vaultstore-path]]<<debezium-operator-schema-reference-vaultstore-path, `+path+`>> | String |  | Path of the secret in the store, for example db/ecommerce/creds/pipeline.
+| [[debezium-operator-schema-reference-vaultstore-authrole]]<<debezium-operator-schema-reference-vaultstore-authrole, `+authRole+`>> | String |  | Role of the secret store's Kubernetes authentication this instance logs in with.
+| [[debezium-operator-schema-reference-vaultstore-authmount]]<<debezium-operator-schema-reference-vaultstore-authmount, `+authMount+`>> | String | kubernetes | Where the secret store mounts the Kubernetes authentication of this cluster: the login goes to auth/<authMount>/login. A store that serves several clusters has one mount per cluster.
 |===
 
 

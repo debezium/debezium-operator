@@ -61,6 +61,23 @@ spec:
                 description: "Image used for Debezium Server container. This property\
                   \ takes precedence over version."
                 type: "string"
+              notifications:
+                description: "Credentials of the notification channels."
+                properties:
+                  authorizationSecretKeyRef:
+                    description: "Key of a Secret holding the value of the Authorization\
+                      \ header that the HTTP notification channel sends. The value\
+                      \ reaches the container as an environment variable and is never\
+                      \ written to the configuration ConfigMap."
+                    properties:
+                      key:
+                        type: "string"
+                      name:
+                        type: "string"
+                      optional:
+                        type: "boolean"
+                    type: "object"
+                type: "object"
               predicates:
                 additionalProperties:
                   properties:
@@ -2010,6 +2027,66 @@ spec:
                       type: "string"
                   type: "object"
                 type: "array"
+              vault:
+                description: "Credentials resolved from an external secret store when\
+                  \ Debezium Server starts."
+                properties:
+                  enabled:
+                    description: "Whether Debezium Server resolves ${vault::<store>/<key>}\
+                      \ references in its configuration from an external secret store.\
+                      \ When enabled, the pod gets a service account token made for\
+                      \ the secret store only, and the service account's default Kubernetes\
+                      \ API token is not mounted."
+                    type: "boolean"
+                  projectedToken:
+                    description: "The service account token the pod presents to the\
+                      \ secret store."
+                    properties:
+                      audience:
+                        default: "openbao"
+                        description: "Audience of the token. The secret store's Kubernetes\
+                          \ authentication role must be bound to the same audience."
+                        pattern: "\\S"
+                        type: "string"
+                      expirationSeconds:
+                        default: 600
+                        description: "Lifetime of the token in seconds. Kubernetes\
+                          \ replaces the token before it expires and accepts no less\
+                          \ than 600."
+                        minimum: 600.0
+                        type: "integer"
+                    type: "object"
+                  stores:
+                    description: "The secret stores (vaults) this instance of Debezium\
+                      \ Server reads its credentials from."
+                    items:
+                      properties:
+                        address:
+                          description: "Address of the secret store, for example http://openbao.openbao.svc.cluster.local:8200."
+                          type: "string"
+                        authMount:
+                          description: "Where the secret store mounts the Kubernetes\
+                            \ authentication of this cluster: the login goes to auth/<authMount>/login.\
+                            \ A store that serves several clusters has one mount per\
+                            \ cluster."
+                          type: "string"
+                        authRole:
+                          description: "Role of the secret store's Kubernetes authentication\
+                            \ this instance logs in with."
+                          type: "string"
+                        name:
+                          description: "Name of the vault, as used in ${vault::<name>/<key>}\
+                            \ references: lower-case letters, digits and dashes, starting\
+                            \ and ending with a letter or a digit."
+                          pattern: "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$"
+                          type: "string"
+                        path:
+                          description: "Path of the secret in the store, for example\
+                            \ db/ecommerce/creds/pipeline."
+                          type: "string"
+                      type: "object"
+                    type: "array"
+                type: "object"
               version:
                 description: "Version of Debezium Server to be used."
                 type: "string"
